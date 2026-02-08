@@ -1,0 +1,66 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T15:01:59.178Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-12",
+        "summary": "Add a clearly marked configuration variable for the proposer’s name (default: \"IRFAN\") alongside the existing partner-name configuration in `frontend/src/App.tsx`, so it is easy to change without searching the code.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Update user-facing copy to include the proposer’s name (IRFAN) where appropriate, without changing the overall flow of the app. At minimum, include the proposer’s name in (a) the success celebration message shown in the overlay and (b) at least one persistent on-page line (e.g., a short signature line in the main card or footer).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/successMessages.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/successMessages.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Propagate the proposer name through the message-generation utilities as needed so success messages can be personalized with both partner name and proposer name, and update call sites accordingly.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/utils/successMessages.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/utils/successMessages.ts",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/index.css",
+    "frontend/src/utils/successMessages.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

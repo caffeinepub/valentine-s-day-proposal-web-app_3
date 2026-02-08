@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build a single-file, offline-capable Valentine’s Day proposal web app for partner name “AAFRIN”, featuring premium romantic visuals, playful anti-rejection button-swap interactions, particle/confetti effects, and a full-screen success celebration overlay with accessibility and performance considerations.",
+  "architectural_notes": [
+    "Implement as a single self-contained HTML file (inline CSS/JS), vanilla JS only, no external dependencies/CDNs; must work fully offline.",
+    "Performance target: 60 FPS animations using CSS transforms/GPU acceleration; debounced mousemove; cleanup of particles/confetti after animations.",
+    "Accessibility requirements: keyboard navigation, sufficient contrast, touch targets >=44px, and prefers-reduced-motion support."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-valentine-s-day-proposal-experience-in-the-react-frontend-with-a-clearly-marked-configuration-section-at-the-top-of-the-main-page-component-that-allows-easily-editing-partner-name-default-aafrin-and-uses-it-in-all-personalized-ui-strings",
+      "title": "Create a single-page Valentine’s Day proposal experience in the React frontend with a clearly marked CONFIGURATION section at the top of the main page component that allows easily editing `Partner_Name` (default: \"AAFRIN\") and uses it in all personalized UI strings.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-premium-romantic-visual-design-animated-shifting-pastel-gradient-background-centered-glassmorphism-card-max-width-500px-30px-radius-backdrop-blur-subtle-transparency-border-glow-multi-layer-shadows-soft-glow-depth-smooth-entrance-animations-for-major-elements-and-a-subtle-3d-perspective-tilt-on-the-card-that-follows-pointer-movement-with-a-debounced-handler",
+      "title": "Implement the premium romantic visual design: animated shifting pastel gradient background; centered glassmorphism card (max-width ~500px, 30px+ radius, backdrop blur, subtle transparency, border glow); multi-layer shadows (soft glow + depth); smooth entrance animations for major elements; and a subtle 3D perspective tilt on the card that follows pointer movement with a debounced handler.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-romantic-ambient-decorations-a-15-continuously-looping-floating-hearts-in-the-background-with-staggered-delays-and-subtle-parallax-b-decorative-corner-elements-flowers-hearts-with-gentle-rotation-c-animated-shimmer-gradient-treatment-on-the-partner-name-text",
+      "title": "Add romantic ambient decorations: (a) 15 continuously looping floating hearts in the background with staggered delays and subtle parallax; (b) decorative corner elements (flowers/hearts) with gentle rotation; (c) animated shimmer/gradient treatment on the partner name text.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-responsive-typography-and-layout-using-fluid-sizing-css-clamp-and-mobile-breakpoints-600px-600-900px-900px-keeping-strong-spacing-and-hierarchy-ensure-touch-targets-meet-minimum-44x44px",
+      "title": "Implement responsive typography and layout using fluid sizing (CSS clamp) and mobile breakpoints (<600px, 600–900px, >900px), keeping strong spacing and hierarchy; ensure touch targets meet minimum 44x44px.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-anti-rejection-two-button-system-with-swap-mechanics-render-yes-primary-and-no-secondary-swap-the-labels-and-visual-positions-when-any-swap-trigger-occurs-hover-mouseenter-on-no-touchstart-on-no-or-pointer-approaches-within-a-30px-buffer-zone-prevent-rapid-swaps-with-a-200ms-cooldown-apply-a-0-5s-bounce-wiggle-animation-using-the-specified-back-ease-cubic-bezier-emit-a-small-heart-sparkle-particle-burst-from-the-button-position-on-each-swap",
+      "title": "Build the anti-rejection two-button system with swap mechanics: render \"Yes 💕\" (primary) and \"No 🙈\" (secondary); swap the labels AND visual positions when any swap trigger occurs (hover/mouseenter on \"No\", touchstart on \"No\", or pointer approaches within a 30px buffer zone); prevent rapid swaps with a 200ms cooldown; apply a 0.5s bounce/wiggle animation using the specified back-ease cubic-bezier; emit a small heart/sparkle particle burst from the button position on each swap.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-hover-swap-attempt-counter-and-progressive-playful-messaging-displayed-below-the-buttons-in-subtle-italic-text-including-custom-messages-incorporating-partner-name-for-5-and-a-special-format-for-10-attempts-also-add-an-easter-egg-message-after-20-attempts",
+      "title": "Add a hover/swap attempt counter and progressive playful messaging displayed below the buttons in subtle italic text, including custom messages incorporating `Partner_Name` for 5+ and a special format for 10+ attempts; also add an easter egg message after 20+ attempts.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-success-celebration-flow-triggered-by-clicking-any-of-the-two-buttons-show-a-full-screen-overlay-with-romantic-gradient-background-run-the-animation-sequence-flower-bloom-at-0s-overlay-fade-in-0-5s-message-bounce-rotate-in-0-8s-confetti-shower-staggered-over-2s-additional-flower-blooms-at-0-4s-and-0-8s-render-randomized-success-text-from-an-array-of-8-messages-that-include-partner-name-including-the-provided-examples",
+      "title": "Implement the success celebration flow triggered by clicking ANY of the two buttons: show a full-screen overlay with romantic gradient background; run the animation sequence (flower bloom at 0s, overlay fade in 0.5s, message bounce/rotate in 0.8s, confetti shower staggered over ~2s, additional flower blooms at 0.4s and 0.8s); render randomized success text from an array of 8+ messages that include `Partner_Name` (including the provided examples).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-performance-and-cleanup-safeguards-for-all-animations-effects-use-gpu-friendly-transforms-debounce-pointer-move-handlers-remove-particle-confetti-dom-nodes-or-recycle-after-animation-completion-and-avoid-unbounded-timers",
+      "title": "Add performance and cleanup safeguards for all animations/effects: use GPU-friendly transforms, debounce pointer-move handlers, remove particle/confetti DOM nodes (or recycle) after animation completion, and avoid unbounded timers.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-accessibility-features-keyboard-navigation-buttons-focusable-and-activatable-via-enter-space-sufficient-contrast-for-text-on-card-overlay-visible-focus-styles-and-reduced-motion-support-that-disables-or-simplifies-non-essential-animations-when-prefers-reduced-motion-is-enabled",
+      "title": "Implement accessibility features: keyboard navigation (buttons focusable and activatable via Enter/Space), sufficient contrast for text on card/overlay, visible focus styles, and reduced-motion support that disables or simplifies non-essential animations when `prefers-reduced-motion` is enabled.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-requested-creative-touches-as-optional-ui-features-that-do-not-require-any-external-services-a-a-sound-effects-toggle-muted-by-default-for-swap-success-using-web-audio-or-bundled-local-audio-b-dynamic-difficulty-where-the-swap-behavior-becomes-more-aggressive-after-multiple-attempts-c-persistence-of-total-attempts-across-sessions-using-localstorage-d-shareable-link-support-that-pre-fills-the-partner-name-via-url-query-parameter-e-multiple-color-themes-selectable-in-app-f-a-countdown-widget-showing-days-until-valentine-s-day",
+      "title": "Implement the requested “creative touches” as optional UI features that do not require any external services: (a) a sound effects toggle (muted by default) for swap/success using Web Audio or bundled local audio; (b) dynamic difficulty where the swap behavior becomes more aggressive after multiple attempts; (c) persistence of total attempts across sessions using localStorage; (d) shareable link support that pre-fills the partner name via URL query parameter; (e) multiple color themes selectable in-app; (f) a countdown widget showing days until Valentine’s Day.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-specified-color-palette-consistently-throughout-the-ui-deep-hot-pink-primary-light-pale-pink-secondary-lavender-soft-purple-accents-card-white-at-95-opacity-with-subtle-glow-and-ensure-user-facing-text-is-in-english",
+      "title": "Apply the specified color palette consistently throughout the UI (deep/hot pink primary, light/pale pink secondary, lavender/soft purple accents; card white at ~95% opacity with subtle glow) and ensure user-facing text is in English.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clearly-marked-configuration-variable-for-the-proposer-s-name-default-irfan-alongside-the-existing-partner-name-configuration-in-frontend-src-app-tsx-so-it-is-easy-to-change-without-searching-the-code",
+      "title": "Add a clearly marked configuration variable for the proposer’s name (default: \"IRFAN\") alongside the existing partner-name configuration in `frontend/src/App.tsx`, so it is easy to change without searching the code.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-user-facing-copy-to-include-the-proposer-s-name-irfan-where-appropriate-without-changing-the-overall-flow-of-the-app-at-minimum-include-the-proposer-s-name-in-a-the-success-celebration-message-shown-in-the-overlay-and-b-at-least-one-persistent-on-page-line-e-g-a-short-signature-line-in-the-main-card-or-footer",
+      "title": "Update user-facing copy to include the proposer’s name (IRFAN) where appropriate, without changing the overall flow of the app. At minimum, include the proposer’s name in (a) the success celebration message shown in the overlay and (b) at least one persistent on-page line (e.g., a short signature line in the main card or footer).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-propagate-the-proposer-name-through-the-message-generation-utilities-as-needed-so-success-messages-can-be-personalized-with-both-partner-name-and-proposer-name-and-update-call-sites-accordingly",
+      "title": "Propagate the proposer name through the message-generation utilities as needed so success messages can be personalized with both partner name and proposer name, and update call sites accordingly.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Single-file Valentine’s Day proposal web app with configurable partner name (AAFRIN), premium animated UI (gradient background, glassmorphism 3D-tilt card, floating hearts), button-swap anti-rejection logic w/ hover counter + particles, and success overlay (randomized messages, flower bloom, confetti), plus accessibility/performance and bonus options (sound toggle, easter egg, localStorage attempts, share link, themes, countdown).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add support for including the proposer’s name (IRFAN) in the app copy where appropriate (e.g., signature line or messages), ideally via an easy-to-edit configuration variable similar to Partner_Name.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Valentine’s Day Proposal Web App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

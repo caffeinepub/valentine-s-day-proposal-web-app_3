@@ -1,0 +1,61 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-clearly-marked-configuration-variable-for-the-proposer-s-name-default-irfan-alongside-the-existing-partner-name-configuration-in-frontend-src-app-tsx-so-it-is-easy-to-change-without-searching-the-code",
+      "featureTitle": "Add a clearly marked configuration variable for the proposer’s name (default: \"IRFAN\") alongside the existing partner-name configuration in `frontend/src/App.tsx`, so it is easy to change without searching the code.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-user-facing-copy-to-include-the-proposer-s-name-irfan-where-appropriate-without-changing-the-overall-flow-of-the-app-at-minimum-include-the-proposer-s-name-in-a-the-success-celebration-message-shown-in-the-overlay-and-b-at-least-one-persistent-on-page-line-e-g-a-short-signature-line-in-the-main-card-or-footer",
+      "featureTitle": "Update user-facing copy to include the proposer’s name (IRFAN) where appropriate, without changing the overall flow of the app. At minimum, include the proposer’s name in (a) the success celebration message shown in the overlay and (b) at least one persistent on-page line (e.g., a short signature line in the main card or footer).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/utils/successMessages.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-propagate-the-proposer-name-through-the-message-generation-utilities-as-needed-so-success-messages-can-be-personalized-with-both-partner-name-and-proposer-name-and-update-call-sites-accordingly",
+      "featureTitle": "Propagate the proposer name through the message-generation utilities as needed so success messages can be personalized with both partner name and proposer name, and update call sites accordingly.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/utils/successMessages.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

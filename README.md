@@ -1,2 +1,3 @@
-# valentine-s-day-proposal-web-app_3
-Exported from Caffeine project: Valentine’s Day Proposal Web App
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

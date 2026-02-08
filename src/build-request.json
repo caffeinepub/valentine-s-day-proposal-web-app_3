@@ -1,0 +1,82 @@
+{
+  "kind": "build_request",
+  "title": "Add configurable proposer name (IRFAN) to Valentine’s app copy",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Add a clearly marked configuration variable for the proposer’s name (default: \"IRFAN\") alongside the existing partner-name configuration in `frontend/src/App.tsx`, so it is easy to change without searching the code.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "If a possible my name is mentioned in app so add my name ( IRFAN )"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/src/App.tsx` has a clearly labeled configuration constant for proposer name with default value \"IRFAN\" near the existing partner-name configuration.",
+        "Changing the proposer-name constant updates all UI locations that reference the proposer name without requiring additional code changes."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Update user-facing copy to include the proposer’s name (IRFAN) where appropriate, without changing the overall flow of the app. At minimum, include the proposer’s name in (a) the success celebration message shown in the overlay and (b) at least one persistent on-page line (e.g., a short signature line in the main card or footer).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "If a possible my name is mentioned in app so add my name ( IRFAN )"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the success overlay appears, the message includes the proposer name (IRFAN) in a natural English phrase (e.g., “— IRFAN” or “Love, IRFAN”), while still including the partner name personalization.",
+        "The main page includes at least one always-visible line that contains the proposer name (IRFAN) in English.",
+        "All new/updated user-facing text remains in English."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Propagate the proposer name through the message-generation utilities as needed so success messages can be personalized with both partner name and proposer name, and update call sites accordingly.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "If a possible my name is mentioned in app so add my name ( IRFAN )"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app compiles without TypeScript errors after updating message utility function signatures/call sites.",
+        "Success messages can include both the partner name and the proposer name, and the overlay renders the updated message correctly."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit any files under `frontend/src/components/ui` (read-only UI components).",
+    "Do not modify immutable hook files listed in system context (compose around them instead).",
+    "Keep all user-facing text in English."
+  ],
+  "nonGoals": [
+    "Adding backend storage or Internet Identity–based personalization for the proposer name.",
+    "Adding new pages/routes or changing the overall Valentine’s proposal flow."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

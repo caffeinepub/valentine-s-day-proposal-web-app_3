@@ -1,0 +1,63 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Configurable proposer name added to Valentine’s app copy",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Add a clearly labeled proposer-name configuration constant in App.tsx (default: IRFAN) near the existing partner-name config.",
+      "acceptanceCriteria": [
+        "`frontend/src/App.tsx` has a clearly labeled configuration constant for proposer name with default value \"IRFAN\" near the existing partner-name configuration.",
+        "Changing the proposer-name constant updates all UI locations that reference the proposer name without requiring additional code changes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a clearly marked `DEFAULT_PROPOSER_NAME` constant (default \"IRFAN\") alongside `DEFAULT_PARTNER_NAME`, and thread it through the app so all proposer-name UI derives from this single constant."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Update user-facing English copy to include the proposer name in the success overlay message and in at least one always-visible line on the page.",
+      "acceptanceCriteria": [
+        "When the success overlay appears, the message includes the proposer name (IRFAN) in a natural English phrase (e.g., “— IRFAN” or “Love, IRFAN”), while still including the partner name personalization.",
+        "The main page includes at least one always-visible line that contains the proposer name (IRFAN) in English.",
+        "All new/updated user-facing text remains in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/successMessages.ts",
+          "operation": "modify",
+          "description": "Update success-message templates to include both partner name and proposer name in natural English (e.g., signature-style “Love, {proposer}”), while keeping the existing flow unchanged."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add at least one persistent, always-visible English line containing the proposer name (e.g., a short signature line in the main card content or footer) sourced from the proposer-name configuration constant."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Propagate proposer name through success message generation utilities and update call sites to keep TypeScript compiling.",
+      "acceptanceCriteria": [
+        "The app compiles without TypeScript errors after updating message utility function signatures/call sites.",
+        "Success messages can include both the partner name and the proposer name, and the overlay renders the updated message correctly."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/successMessages.ts",
+          "operation": "modify",
+          "description": "Update `getRandomSuccessMessage` (and any related utility types) to accept proposer name in addition to partner name, and generate messages that can personalize with both values."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update success-message generation call site(s) to pass both `partnerName` and the configured proposer name, ensuring `SuccessOverlay` continues to render the updated message string correctly."
+        }
+      ]
+    }
+  ]
+}
